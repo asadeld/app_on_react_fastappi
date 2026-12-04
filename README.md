@@ -6,8 +6,9 @@
 
 ---
 
-| Слой | Технологии |
-| Backend | Python 3.10+, fastapi, uvicorn, sqlite, py JWT |
-| Frontend | React 19, Java script, axios, bootstrap |
+| Слой     | Технологии                                     |
+| :------- | :--------------------------------------------- |
+| Backend  | Python 3.10+, fastapi, uvicorn, sqlite, py JWT |
+| Frontend | React 19, Java script, axios, bootstrap        |
 
 ---
