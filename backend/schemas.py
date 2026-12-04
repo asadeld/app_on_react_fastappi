@@ -1,14 +1,19 @@
 from pydantic import BaseModel, EmailStr
 
-class User_IN(BaseModel):
+
+class UserIn(BaseModel):
     email: EmailStr
     password: str
 
-class todo_IN(BaseModel):
+
+class TodoIn(BaseModel):
     title: str
 
-class todo_OUT(BaseModel):
-    title: str
-    description: str
-    completed: bool
 
+class TodoOut(BaseModel):
+    id: int
+    title: str
+    done: bool
+
+    class Config:
+        from_attributes = True

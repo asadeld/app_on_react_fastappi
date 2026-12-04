@@ -1,28 +1,31 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [Error, setEror] = useState("");
+  const [error, setError] = useState("");
+
   const submit = async (e) => {
     e.preventDefault();
-    setEror("");
+    setError("");
     try {
       await login(email, password);
       navigate("/");
     } catch (err) {
-      setEror(err.response?.data?.detail || "ошибка входа");
+      setError(err.response?.data?.detail || "Ошибка входа");
     }
   };
 
   return (
-    <div className="container">
+    <div className="container" style={{ maxWidth: 400 }}>
       <div className="card shadow-sm p-4">
-        <h4 className="text-center mb-3">Login</h4>
-        {Error && <div className="alert alert-danger">{Error}</div>}
+        <h4 className="text-center mb-3">Вход</h4>
+
+        {error && <div className="alert alert-danger">{error}</div>}
 
         <form onSubmit={submit}>
           <input
@@ -36,15 +39,16 @@ export default function Login() {
           <input
             type="password"
             className="form-control mb-3"
-            placeholder="Password"
+            placeholder="Пароль"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          <button className="btn btn-primary w-100">Create</button>
+          <button className="btn btn-primary w-100">Войти</button>
         </form>
-        <p>
-          <Link to="/registr">Register</Link>
+
+        <p className="text-center mt-3 mb-0">
+          Нет аккаунта? <Link to="/register">Регистрация</Link>
         </p>
       </div>
     </div>

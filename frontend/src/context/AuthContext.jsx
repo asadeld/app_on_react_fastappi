@@ -1,47 +1,49 @@
+import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api";
-import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
+
 export function AuthProvider({ children }) {
-  const [user, setuser] = useState(null);
-  const [loading, setloading] = useState(true);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) {
-      setloading(false);
+      setLoading(false);
       return;
     }
     api
-      .get("/api/auth/profile")
-      .then((res) => setuser(res.data))
+      .get("/api/auth/me")
+      .then((res) => setUser(res.data))
       .catch(() => localStorage.removeItem("token"))
-      .finally(() => setloading(false));
+      .finally(() => setLoading(false));
   }, []);
 
   const login = async (email, password) => {
     const form = new URLSearchParams({ username: email, password });
-    const { data } = await api.post("/api/auth/auth", form);
-
-    localStorage.setItem("token", data.token);
-    const profile = await api.get("/api/auth/profile");
-    setuser(profile.data);
+    const { data } = await api.post("/api/auth/login", form);
+    localStorage.setItem("token", data.access_token);
+    const me = await api.get("/api/auth/me");
+    setUser(me.data);
   };
 
-  const registr = async (email, password) => {
-    const { data } = await api.post("/api/auth/registr", { email, password });
-    localStorage.setItem("token", data.token);
-    const profile = await api.get("/api/auth/profile");
-    setuser(profile.data);
+  const register = async (email, password) => {
+    const { data } = await api.post("/api/auth/register", { email, password });
+    localStorage.setItem("token", data.access_token);
+    const me = await api.get("/api/auth/me");
+    setUser(me.data);
   };
 
   const logout = () => {
     localStorage.removeItem("token");
-    setuser(null);
+    setUser(null);
   };
+
   return (
-    <AuthContext value={{ user, loading, login, registr, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
-    </AuthContext>
+    </AuthContext.Provider>
   );
 }
 
