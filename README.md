@@ -12,3 +12,18 @@
 | Frontend | React 19, Java script, axios, bootstrap        |
 
 ---
+
+## Запуск Backend
+
+```bash
+cd backend
+uvicorn main:app --reload
+```
+
+## Запуск Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
